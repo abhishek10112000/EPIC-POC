@@ -54,8 +54,11 @@ function removeImage(e, key) {
   const slot = document.getElementById('slot-' + key);
   const img = slot.querySelector('.preview-img');
   if (img) img.remove();
-  slot.querySelector('.placeholder').style.opacity = '1';
-  slot.querySelector('input[type="file"]').value = '';
+  const ph = slot.querySelector('.placeholder');
+  if (ph) ph.style.opacity = '1';
+  // Reset hidden file input (id-based)
+  const inp = document.getElementById('file-' + key) || slot.querySelector('input[type="file"]');
+  if (inp) inp.value = '';
 }
 
 /* ══════════════════════════════
@@ -1031,3 +1034,12 @@ document.addEventListener('DOMContentLoaded', () => {
   loadDraft();           // also calls updateActionBar(true/false)
   updateOverview();
 });
+
+/* ══════════════════════════════
+   GALLERY TRIGGER HELPER
+   Needed because file inputs are hidden
+══════════════════════════════ */
+function triggerGallery(key) {
+  var inp = document.getElementById('file-' + key);
+  if (inp) inp.click();
+}

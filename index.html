@@ -435,14 +435,14 @@
     <section class="section" id="s-images">
       <div class="section-header">
         <h2>Vehicle Images</h2>
-        <p>Upload photos from all angles</p>
+        <p>Upload photos from gallery or capture with camera</p>
       </div>
 
       <div class="card">
         <div class="card-title">📷 Exterior Photos</div>
         <div class="image-grid">
           <div class="image-slot" id="slot-frontside">
-            <input type="file" accept="image/*" onchange="loadImage(this,'frontside')" style="display:none;" id="file-frontside"/>
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'frontside')" style="display:none;" id="file-frontside"/>
             <div class="placeholder">
               <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
@@ -450,24 +450,69 @@
               </svg>
               <span>Front Side</span>
               <div class="img-upload-btns">
-                <button class="img-btn img-btn-gallery" onclick="document.getElementById('file-frontside').click()" title="Upload from gallery">
-                  🖼 Gallery
-                </button>
-                <button class="img-btn img-btn-camera" onclick="openCamera('frontside')" title="Take photo with camera">
-                  📷 Camera
-                </button>
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('frontside')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('frontside')" title="Take photo with camera">📷 Camera</button>
               </div>
             </div>
             <span class="img-label">Front Side</span>
             <button class="remove-btn" onclick="removeImage(event,'frontside')">✕</button>
           </div>
+          <div class="image-slot" id="slot-backside">
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'backside')" style="display:none;" id="file-backside"/>
+            <div class="placeholder">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Back Side</span>
+              <div class="img-upload-btns">
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('backside')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('backside')" title="Take photo with camera">📷 Camera</button>
+              </div>
+            </div>
+            <span class="img-label">Back Side</span>
+            <button class="remove-btn" onclick="removeImage(event,'backside')">✕</button>
+          </div>
+          <div class="image-slot" id="slot-leftside">
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'leftside')" style="display:none;" id="file-leftside"/>
+            <div class="placeholder">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Left Side</span>
+              <div class="img-upload-btns">
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('leftside')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('leftside')" title="Take photo with camera">📷 Camera</button>
+              </div>
+            </div>
+            <span class="img-label">Left Side</span>
+            <button class="remove-btn" onclick="removeImage(event,'leftside')">✕</button>
+          </div>
+          <div class="image-slot" id="slot-rightside">
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'rightside')" style="display:none;" id="file-rightside"/>
+            <div class="placeholder">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Right Side</span>
+              <div class="img-upload-btns">
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('rightside')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('rightside')" title="Take photo with camera">📷 Camera</button>
+              </div>
+            </div>
+            <span class="img-label">Right Side</span>
+            <button class="remove-btn" onclick="removeImage(event,'rightside')">✕</button>
+          </div>
+        </div>
       </div>
 
       <div class="card">
         <div class="card-title">🔧 Under the Hood &amp; Interior</div>
         <div class="image-grid">
           <div class="image-slot" id="slot-speedometer">
-            <input type="file" accept="image/*" onchange="loadImage(this,'speedometer')" style="display:none;" id="file-speedometer"/>
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'speedometer')" style="display:none;" id="file-speedometer"/>
             <div class="placeholder">
               <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
@@ -475,17 +520,100 @@
               </svg>
               <span>Speedometer</span>
               <div class="img-upload-btns">
-                <button class="img-btn img-btn-gallery" onclick="document.getElementById('file-speedometer').click()" title="Upload from gallery">
-                  🖼 Gallery
-                </button>
-                <button class="img-btn img-btn-camera" onclick="openCamera('speedometer')" title="Take photo with camera">
-                  📷 Camera
-                </button>
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('speedometer')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('speedometer')" title="Take photo with camera">📷 Camera</button>
               </div>
             </div>
             <span class="img-label">Speedometer</span>
             <button class="remove-btn" onclick="removeImage(event,'speedometer')">✕</button>
           </div>
+          <div class="image-slot" id="slot-chassis">
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'chassis')" style="display:none;" id="file-chassis"/>
+            <div class="placeholder">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Chassis</span>
+              <div class="img-upload-btns">
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('chassis')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('chassis')" title="Take photo with camera">📷 Camera</button>
+              </div>
+            </div>
+            <span class="img-label">Chassis</span>
+            <button class="remove-btn" onclick="removeImage(event,'chassis')">✕</button>
+          </div>
+          <div class="image-slot" id="slot-interiorfront">
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'interiorfront')" style="display:none;" id="file-interiorfront"/>
+            <div class="placeholder">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Interior Front</span>
+              <div class="img-upload-btns">
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('interiorfront')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('interiorfront')" title="Take photo with camera">📷 Camera</button>
+              </div>
+            </div>
+            <span class="img-label">Interior Front</span>
+            <button class="remove-btn" onclick="removeImage(event,'interiorfront')">✕</button>
+          </div>
+          <div class="image-slot" id="slot-interiorback">
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'interiorback')" style="display:none;" id="file-interiorback"/>
+            <div class="placeholder">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Interior Back</span>
+              <div class="img-upload-btns">
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('interiorback')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('interiorback')" title="Take photo with camera">📷 Camera</button>
+              </div>
+            </div>
+            <span class="img-label">Interior Back</span>
+            <button class="remove-btn" onclick="removeImage(event,'interiorback')">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✨ Extra &amp; Functions</div>
+        <div class="image-grid">
+          <div class="image-slot" id="slot-extrafitment">
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'extrafitment')" style="display:none;" id="file-extrafitment"/>
+            <div class="placeholder">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Extra Fitment</span>
+              <div class="img-upload-btns">
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('extrafitment')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('extrafitment')" title="Take photo with camera">📷 Camera</button>
+              </div>
+            </div>
+            <span class="img-label">Extra Fitment</span>
+            <button class="remove-btn" onclick="removeImage(event,'extrafitment')">✕</button>
+          </div>
+          <div class="image-slot" id="slot-functions">
+            <input type="file" accept="image/*" capture="environment" onchange="loadImage(this,'functions')" style="display:none;" id="file-functions"/>
+            <div class="placeholder">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span>Functions / Dashboard</span>
+              <div class="img-upload-btns">
+                <button class="img-btn img-btn-gallery" onclick="event.stopPropagation();triggerGallery('functions')" title="Upload from gallery">🖼 Gallery</button>
+                <button class="img-btn img-btn-camera" onclick="event.stopPropagation();openCamera('functions')" title="Take photo with camera">📷 Camera</button>
+              </div>
+            </div>
+            <span class="img-label">Functions / Dashboard</span>
+            <button class="remove-btn" onclick="removeImage(event,'functions')">✕</button>
+          </div>
+        </div>
       </div>
     </section>
 
