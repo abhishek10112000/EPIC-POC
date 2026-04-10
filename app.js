@@ -1037,9 +1037,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ══════════════════════════════
    GALLERY TRIGGER HELPER
-   Needed because file inputs are hidden
+   Creates a fresh file input each time to avoid
+   browser security restrictions on hidden inputs
 ══════════════════════════════ */
 function triggerGallery(key) {
-  var inp = document.getElementById('file-' + key);
-  if (inp) inp.click();
+  // Remove old temp input if any
+  var old = document.getElementById('tmp-file-' + key);
+  if (old) old.remove();
+
+  // Create a fresh visible-but-off-screen input
+  var inp = document.createElement('input');
+  inp.type   = 'file';
+  inp.accept = 'image/*';
+  inp.id     = 'tmp-file-' + key;
+  inp.style.cssText = 'position:fixed;top:-200px;left:-200px;opacity:0;';
+  inp.onchange = function() { loadImage(inp, key); };
+  document.body.appendChild(inp);
+  inp.click();
 }

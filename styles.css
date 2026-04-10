@@ -325,7 +325,7 @@ body {
   border-radius: var(--radius);
   border: 2px dashed var(--border);
   overflow: hidden;
-  cursor: pointer;
+  cursor: default;
   transition: border-color 0.15s;
   background: var(--surface2);
 }
@@ -333,11 +333,9 @@ body {
   border-color: var(--accent);
 }
 
+/* File input is hidden — triggered programmatically */
 .image-slot input[type="file"] {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  cursor: pointer;
+  display: none !important;
 }
 
 .image-slot .placeholder {
@@ -348,10 +346,12 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  pointer-events: none;
+  /* pointer-events ENABLED so buttons inside are clickable */
+  pointer-events: auto;
 }
 .image-slot .placeholder svg {
   color: var(--muted);
+  pointer-events: none;
 }
 .image-slot .placeholder span {
   font-size: 11px;
@@ -359,6 +359,7 @@ body {
   font-weight: 500;
   text-align: center;
   padding: 0 8px;
+  pointer-events: none;
 }
 
 .image-slot .preview-img {
@@ -2132,6 +2133,9 @@ body {
   margin-top: 10px;
   flex-wrap: wrap;
   justify-content: center;
+  pointer-events: auto;
+  position: relative;
+  z-index: 5;
 }
 
 .img-btn {
@@ -2140,36 +2144,34 @@ body {
   border: 1px solid;
   font-size: 11px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: pointer !important;
+  pointer-events: auto !important;
   transition: all 0.15s;
   letter-spacing: 0.3px;
+  position: relative;
+  z-index: 5;
 }
 
 .img-btn-gallery {
-  background: rgba(59,130,246,0.1);
-  border-color: rgba(59,130,246,0.4);
+  background: rgba(59,130,246,0.15);
+  border-color: rgba(59,130,246,0.5);
   color: #60a5fa;
 }
 .img-btn-gallery:hover {
-  background: rgba(59,130,246,0.2);
+  background: rgba(59,130,246,0.3);
   border-color: #3b82f6;
+  color: #fff;
 }
 
 .img-btn-camera {
-  background: rgba(34,197,94,0.1);
-  border-color: rgba(34,197,94,0.4);
+  background: rgba(34,197,94,0.15);
+  border-color: rgba(34,197,94,0.5);
   color: #4ade80;
 }
 .img-btn-camera:hover {
-  background: rgba(34,197,94,0.2);
+  background: rgba(34,197,94,0.3);
   border-color: #22c55e;
-}
-
-/* Make image slot taller to show buttons nicely */
-.image-slot {
-  position: relative;
-  overflow: hidden;
-  min-height: 160px;
+  color: #fff;
 }
 
 .image-slot .placeholder {
